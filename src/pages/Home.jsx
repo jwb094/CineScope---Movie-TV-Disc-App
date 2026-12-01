@@ -6,8 +6,6 @@ import { useState, useEffect } from "react";
 import {
   getPopularMovies,
   getMovieGenres,
-  getMoviesByGenre,
-  getMovieByRating,
   getMoviesByFilters,
 } from "../services/tmdb";
 import MovieCard from "../components/movies/MovieCard";
@@ -67,7 +65,7 @@ function Home() {
     }
     fetchGenres();
   }, []);
-
+  console.log("Movies:", movies);
   return (
     <main className="min-h-screen  bg-slate-800 mx-auto px-32 py-8">
       <h1 className="text-white text-3xl font-bold mb-6">Popular Movies</h1>

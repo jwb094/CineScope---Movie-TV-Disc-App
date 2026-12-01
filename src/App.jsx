@@ -10,6 +10,8 @@ import "./index.css";
 import Home from "./pages/Home";
 import Search from "./pages/Search";
 import TVShows from "./pages/TVShows";
+import MoviePage from "./pages/MoviePage";
+import TVPage from "./pages/TVPage";
 function App() {
     return (
         <BrowserRouter>
@@ -20,7 +22,8 @@ function App() {
                 <Route path="/" element={<Home />} />
                 <Route path="/search" element={<Search />} />
                 <Route path="/tv-shows" element={<TVShows />} />
-
+                <Route path="/movie/:id" element={<MoviePage />} />
+                <Route path="/tv/:id" element={<TVPage />} />
             </Routes>
         </BrowserRouter>
     );

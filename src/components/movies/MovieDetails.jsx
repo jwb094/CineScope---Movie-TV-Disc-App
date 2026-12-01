@@ -19,10 +19,9 @@ function MovieDetails({ movieDetails, movieCredits, movieReviews }) {
     setCurrentReview(0);
   }, [movieReviews?.results]);
 
-
   const directors =
-  movieCredits?.crew?.filter((member) => member.job === "Director") ?? [];
-  
+    movieCredits?.crew?.filter((member) => member.job === "Director") ?? [];
+
   return (
     <>
       <h1 className="text-3xl font-bold text-white">
@@ -83,12 +82,14 @@ function MovieDetails({ movieDetails, movieCredits, movieReviews }) {
         </section>
       )}
       {shuffledReviews.length > 0 && (
-        <section className="mt-6">
+        <section
+          className="mt-6"
+        >
           <h2 className="mb-3 text-2xl font-semibold text-white">Reviews</h2>
-          <div className="overflow-hidden">
-            <ul
-              className="relative grid"
-            >
+          <div className="overflow-hidden"
+             aria-label="Movie reviews"
+          aria-roledescription="carousel">
+            <ul className="relative grid">
               {shuffledReviews.map((review, index) => (
                 <li
                   key={review.id}
@@ -142,7 +143,7 @@ function MovieDetails({ movieDetails, movieCredits, movieReviews }) {
         </section>
       )}
     </>
-  )
+  );
 }
 
 export default MovieDetails;

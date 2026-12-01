@@ -116,7 +116,9 @@ export default function TVDetails({ tvDetails, tvCredits, tvReviews }) {
       {shuffledReviews.length > 0 && (
         <section className="mt-6">
           <h2 className="mb-3 text-2xl font-semibold text-white">Reviews</h2>
-          <div className="overflow-hidden">
+          <div className="overflow-hidden"
+             aria-label="TV Show reviews"
+          aria-roledescription="carousel">
             <ul className="relative grid">
               {shuffledReviews.map((review, index) => (
                 <li

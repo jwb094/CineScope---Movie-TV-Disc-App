@@ -75,6 +75,22 @@ export function getTVShowsByRating(minRating, page = 1) {
   return tmdbFetch(`/discover/tv?vote_average.gte=${minRating}&page=${page}`);
 } 
 
+export function getTVShowsByFilters(genreId, minRating, page = 1) {
+  const params = new URLSearchParams();
+
+  if (genreId) {
+    params.append("with_genres", genreId);
+  }
+
+  if (minRating) {
+    params.append("vote_average.gte", minRating);
+  }
+
+  params.append("page", page);
+
+  return tmdbFetch(`/discover/tv?${params.toString()}`);
+} 
+
 export function getMoviesByFilters(genreId, minRating, page = 1) {
   const params = new URLSearchParams();
 

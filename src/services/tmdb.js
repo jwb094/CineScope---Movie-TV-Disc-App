@@ -48,3 +48,45 @@ export function searchMulti(query, page = 1, options = {}) {
     options
   );
 }
+
+
+export function getMovieGenres() {
+  return tmdbFetch("/genre/movie/list?language=en-US");
+}
+
+export function getTVGenres() {
+  return tmdbFetch("/genre/tv/list?language=en-US");
+} 
+
+export function getMoviesByGenre(genreId, page = 1) {
+  return tmdbFetch(`/discover/movie?with_genres=${genreId}&page=${page}`);
+}
+
+export function getTVShowsByGenre(genreId, page = 1) {
+  return tmdbFetch(`/discover/tv?with_genres=${genreId}&page=${page}`);
+} 
+
+
+export function getMovieByRating(minRating, page = 1) {
+  return tmdbFetch(`/discover/movie?vote_average.gte=${minRating}&page=${page}`);
+}
+
+export function getTVShowsByRating(minRating, page = 1) {
+  return tmdbFetch(`/discover/tv?vote_average.gte=${minRating}&page=${page}`);
+} 
+
+export function getMoviesByFilters(genreId, minRating, page = 1) {
+  const params = new URLSearchParams();
+
+  if (genreId) {
+    params.append("with_genres", genreId);
+  }
+
+  if (minRating) {
+    params.append("vote_average.gte", minRating);
+  }
+
+  params.append("page", page);
+
+  return tmdbFetch(`/discover/movie?${params.toString()}`);
+}

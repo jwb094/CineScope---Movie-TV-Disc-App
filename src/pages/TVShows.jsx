@@ -65,6 +65,7 @@ export default function TVShows() {
     fetchGenres();
   }, []);
 
+  console.log("TV Shows:", tvShows);   
 
   return (
     <main className="min-h-screen  bg-slate-800 mx-auto px-32 py-8">

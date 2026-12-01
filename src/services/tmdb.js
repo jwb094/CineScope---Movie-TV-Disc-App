@@ -3,7 +3,7 @@ const BASE_URL = "https://api.themoviedb.org/3";
 
 const ACCESS_TOKEN = import.meta.env.VITE_TMDB_ACCESS_TOKEN;
 
-async function tmdbFetch(endpoint) {
+async function tmdbFetch(endpoint,options = {}) {
   if (!ACCESS_TOKEN) {
     throw new Error("TMDB API access token is missing.");
   }
@@ -14,6 +14,7 @@ async function tmdbFetch(endpoint) {
       accept: "application/json",
       Authorization: `Bearer ${ACCESS_TOKEN}`,
     },
+    signal: options.signal
   });
 
   if (!response.ok) {
@@ -41,8 +42,9 @@ export function searchTVShows(query, page = 1) {
 
 }
 
-export function searchMulti(query, page = 1) {
+export function searchMulti(query, page = 1, options = {}) {
   return tmdbFetch(
-    `/search/multi?query=${encodeURIComponent(query)}&page=${page}`
+    `/search/multi?query=${encodeURIComponent(query)}&page=${page}`,
+    options
   );
 }

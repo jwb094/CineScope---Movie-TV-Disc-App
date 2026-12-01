@@ -24,6 +24,7 @@ function Home() {
         setMovies(data.results);
         setTotalPages(Math.min(data.total_pages, 500));
         setLoading(false);
+        setError("");
       } catch (error) {
         setLoading(false);
         setError(error.message);

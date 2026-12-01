@@ -8,7 +8,7 @@ import "./index.css";
 
 // Pages
 import Home from "./pages/Home";
-import About from "./pages/About";
+import Search from "./pages/Search";
 function App() {
     return (
         <BrowserRouter>
@@ -17,7 +17,7 @@ function App() {
                 {/* Application routes */}
 
                 <Route path="/" element={<Home />} />
-                <Route path="/about" element={<About />} />
+                <Route path="/search" element={<Search />} />
 
             </Routes>
         </BrowserRouter>

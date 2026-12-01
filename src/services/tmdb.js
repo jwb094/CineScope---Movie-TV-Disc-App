@@ -30,3 +30,19 @@ export function getPopularMovies(page = 1) {
 export function getPopularTVShows(page = 1) {
   return tmdbFetch(`/tv/popular?language=en-US&page=${page}`);
 }
+
+
+export function searchMovies(query, page = 1) {
+  return tmdbFetch(`/search/movie?query=${encodeURIComponent(query)}&page=${page}`);
+}
+
+export function searchTVShows(query, page = 1) {
+  return tmdbFetch(`/search/tv?query=${encodeURIComponent(query)}&page=${page}`);
+
+}
+
+export function searchMulti(query, page = 1) {
+  return tmdbFetch(
+    `/search/multi?query=${encodeURIComponent(query)}&page=${page}`
+  );
+}

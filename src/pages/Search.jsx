@@ -13,6 +13,7 @@ export default function Search() {
   const [error, setError] = useState("");
   const [searchQuery, setSearchQuery] = useState("");
   const [submittedQuery, setSubmittedQuery] = useState("");
+
   // Function to handle changes in the search input field and update the searchQuery state
   function handleSearchInputChange(event) {
     setSearchQuery(event.target.value);

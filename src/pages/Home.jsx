@@ -22,7 +22,7 @@ function Home() {
         // Call the getPopularMovies function to fetch data
         const data = await getPopularMovies(page);
         setMovies(data.results);
-        setTotalPages(data.total_pages);
+      setTotalPages(Math.min(data.total_pages, 500));
         setLoading(false);
       } catch (error) {
         setLoading(false);

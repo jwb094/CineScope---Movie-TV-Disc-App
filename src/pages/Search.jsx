@@ -34,29 +34,43 @@ export default function Search() {
     // If there is no submitted query, do not fetch search results
     if (!submittedQuery) return;
 
+    const controller = new AbortController(); // Create an AbortController to allow cancellation of the fetch request.
     async function fetchSearchResults() {
       try {
         // Reset error and loading state before fetching new search results
         setError("");
         setLoading(true);
-        const data = await searchMulti(submittedQuery, page);
+        const data = await searchMulti(submittedQuery, page, {
+          signal: controller.signal,
+        });
         setSearchResults(data.results);
         setTotalPages(Math.min(data.total_pages, 500));
       } catch (error) {
-        // Handle any errors that occur during the fetch operation
-        setError(error.message);
+        // If the error is not an AbortError, set the error state to display the error message
+        if (error.name !== "AbortError") {
+          setError(error.message);
+        }
       } finally {
-        setLoading(false);
+        // Ensure that loading state is only updated if the fetch request was not aborted
+        if (!controller.signal.aborted) {
+          setLoading(false);
+        }
       }
     }
     fetchSearchResults();
+
+    return () => {
+      controller.abort(); // Cancel the fetch request if the component unmounts or the query changes
+    };
   }, [submittedQuery, page]);
 
   console.log(searchResults);
 
   return (
     <main className="min-h-screen bg-slate-800 mx-auto px-32 py-8">
-      <h1 className="text-white text-3xl font-bold mb-6">Search movies and TV shows</h1>
+      <h1 className="text-white text-3xl font-bold mb-6">
+        Search movies and TV shows
+      </h1>
       <form onSubmit={handleSearchSubmit} className="mb-4">
         <input
           type="text"

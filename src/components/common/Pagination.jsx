@@ -1,9 +1,10 @@
 export default function Pagination({ setPage, pageNo = 1, totalPages = 1 }) {
   // Use a distinct style for the selected page.
   const buttonClassName =
-    "inline-flex px-3 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50";
-  const className = `${buttonClassName} bg-white text-black hover:bg-gray-200`;
-  const activeClassName = `${buttonClassName} bg-blue-600 text-white hover:bg-blue-700`;
+    "px-2 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 md:px-3";
+  const className = `inline-flex ${buttonClassName} bg-white text-black hover:bg-gray-200`;
+  const activeClassName = `inline-flex ${buttonClassName} bg-blue-600 text-white hover:bg-blue-700`;
+  const desktopPageClassName = `hidden ${buttonClassName} md:inline-flex bg-white text-black hover:bg-gray-200`;
   const visiblePageCount = 5;
   const currentPage = Math.min(Math.max(1, pageNo), totalPages);
 
@@ -36,7 +37,7 @@ export default function Pagination({ setPage, pageNo = 1, totalPages = 1 }) {
       className="mt-6 flex flex-col items-center"
     >
       {/* Disable boundary controls when the current page is already at an end. */}
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-1 md:gap-2">
         <button
           type="button"
           className={className}
@@ -58,7 +59,9 @@ export default function Pagination({ setPage, pageNo = 1, totalPages = 1 }) {
           <button
             key={page}
             type="button"
-            className={currentPage === page ? activeClassName : className}
+            className={
+              currentPage === page ? activeClassName : desktopPageClassName
+            }
             aria-current={currentPage === page ? "page" : undefined}
             onClick={() => setPage(page)}
           >

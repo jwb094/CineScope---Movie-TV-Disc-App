@@ -1,14 +1,46 @@
 export default function Pagination({ setPage, pageNo = 1, totalPages = 1 }) {
-  const className =
-    "inline-flex px-3 py-2 bg-white text-black rounded-lg hover:bg-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50";
+  // Use a distinct style for the selected page.
+  const buttonClassName =
+    "inline-flex px-3 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50";
+  const className = `${buttonClassName} bg-white text-black hover:bg-gray-200`;
+  const activeClassName = `${buttonClassName} bg-blue-600 text-white hover:bg-blue-700`;
+  const visiblePageCount = 5;
+  const currentPage = Math.min(Math.max(1, pageNo), totalPages);
+
+  // Center the visible page range around the current page when possible.
+  let startPage = currentPage - Math.floor(visiblePageCount / 2);
+  if (startPage < 1) {
+    startPage = 1;
+  }
+
+  let endPage = startPage + visiblePageCount - 1;
+  // Shift the range back if it goes beyond the last page.
+  if (endPage > totalPages) {
+    endPage = totalPages;
+    startPage = endPage - visiblePageCount + 1;
+    if (startPage < 1) {
+      startPage = 1;
+    }
+  }
+
+  // Create the page numbers that will be rendered as buttons.
+  const pages = [];
+
+  for (let page = startPage; page <= endPage; page += 1) {
+    pages.push(page);
+  }
 
   return (
-    <nav aria-label="Page navigation" className="mt-6 flex justify-center">
+    <nav
+      aria-label="Page navigation"
+      className="mt-6 flex flex-col items-center"
+    >
+      {/* Disable boundary controls when the current page is already at an end. */}
       <div className="flex items-center gap-2">
         <button
           type="button"
           className={className}
-          disabled={pageNo <= 1}
+          disabled={currentPage <= 1}
           onClick={() => setPage(1)}
         >
           First
@@ -16,31 +48,43 @@ export default function Pagination({ setPage, pageNo = 1, totalPages = 1 }) {
         <button
           type="button"
           className={className}
-          disabled={pageNo <= 1}
-          onClick={() => setPage(pageNo - 1)}
+          disabled={currentPage <= 1}
+          onClick={() => setPage(currentPage - 1)}
         >
           Previous
         </button>
-
-        <span className="px-3 py-2 text-white">{`Page ${pageNo} of ${totalPages}`}</span>
+        {/* Highlight the current page and allow direct page selection. */}
+        {pages.map((page) => (
+          <button
+            key={page}
+            type="button"
+            className={currentPage === page ? activeClassName : className}
+            aria-current={currentPage === page ? "page" : undefined}
+            onClick={() => setPage(page)}
+          >
+            {page}
+          </button>
+        ))}
 
         <button
           type="button"
           className={className}
-          disabled={pageNo >= totalPages}
-          onClick={() => setPage(pageNo + 1)}
+          disabled={currentPage >= totalPages}
+          onClick={() => setPage(currentPage + 1)}
         >
           Next
         </button>
         <button
           type="button"
           className={className}
-          disabled={pageNo >= totalPages}
+          disabled={currentPage >= totalPages}
           onClick={() => setPage(totalPages)}
         >
           Last
         </button>
       </div>
+      {/* Show the current page and total page count below the controls. */}
+      <p className="mt-2 px-3 py-2 text-white">{`Page ${currentPage} of ${totalPages}`}</p>
     </nav>
   );
 }

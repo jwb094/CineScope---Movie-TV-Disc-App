@@ -1,3 +1,7 @@
+// ==========================================
+// TV Show Page
+// ==========================================
+
 import { useState, useEffect } from "react";
 import Pagination from "../components/common/Pagination";
 import TVCard from "../components/tv/TVCard";
@@ -64,8 +68,7 @@ export default function TVShows() {
     }
     fetchGenres();
   }, []);
-
-  console.log("TV Shows:", tvShows);   
+ 
 
   return (
     <main className="page-main">

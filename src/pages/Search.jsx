@@ -1,3 +1,7 @@
+// ==========================================
+// Search Page
+// ==========================================
+
 import { useEffect, useState } from "react";
 import MovieCard from "../components/movies/MovieCard";
 import TVCard from "../components/tv/TVCard";

@@ -1,3 +1,7 @@
+// ==========================================
+// Watchlist Page
+// ==========================================
+
 import { useWatchlist } from "../hooks/useWatchlist";
 import MovieCard from "../components/movies/MovieCard";
 import TVCard from "../components/tv/TVCard";

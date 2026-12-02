@@ -1,3 +1,7 @@
+// ==========================================
+// Movie Details Page
+// ==========================================
+
 import {
   getMovieDetails,
   getMovieCredits,

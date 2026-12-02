@@ -6,6 +6,7 @@ import {
   getTVShowReviews,
 } from "../services/tmdb";
 import TVDetails from "../components/tv/TVDetails";
+import SkeletonGrid from "../components/common/SkeletonGrid";
 
 function TVPage() {
   const [tvDetails, setTvDetails] = useState(null);
@@ -26,17 +27,19 @@ function TVPage() {
         const [detailsData, creditsData, reviewsData] = await Promise.all([
           getTVShowDetails(id, { signal: controller.signal }),
           getTVShowCredits(id, { signal: controller.signal }),
-          getTVShowReviews(id, { signal: controller.signal })
+          getTVShowReviews(id, { signal: controller.signal }),
         ]);
         setTvDetails(detailsData);
         setTvCredits(creditsData);
         setTvReviews(reviewsData);
       } catch (error) {
         if (error.name !== "AbortError") {
-        setError(error.message);
+          setError(error.message);
         }
       } finally {
-        setLoading(false);
+        if (!controller.signal.aborted) {
+          setLoading(false);
+        }
       }
     }
 
@@ -56,7 +59,7 @@ function TVPage() {
       }}
     >
       {loading ? (
-        <p className="text-white">Loading...</p>
+        <SkeletonGrid count={10} />
       ) : error ? (
         <p className="text-red-500">Error: {error}</p>
       ) : (

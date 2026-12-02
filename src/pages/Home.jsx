@@ -10,6 +10,7 @@ import {
 } from "../services/tmdb";
 import MovieCard from "../components/movies/MovieCard";
 import Pagination from "../components/common/Pagination";
+import SkeletonGrid from "../components/common/SkeletonGrid";
 function Home() {
   const [movies, setMovies] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -25,6 +26,7 @@ function Home() {
     async function fetchMovies() {
       try {
         setLoading(true);
+        setError("");
         // Check if a genre or rating filter is selected
         if (selectedGenre || selectedRating) {
           const data = await getMoviesByFilters(
@@ -40,13 +42,12 @@ function Home() {
           setMovies(data.results);
           setTotalPages(Math.min(data.total_pages, 500));
         }
-        setLoading(false);
-        setError("");
       } catch (error) {
-        setLoading(false);
         setError(error.message);
         // Log any errors that occur during the fetch operation
         console.error("Error fetching popular movies:", error);
+      } finally {
+        setLoading(false);
       }
     }
     // Call the fetchMovies function to initiate the data fetch
@@ -106,7 +107,7 @@ function Home() {
 
       {/* Conditional rendering based on loading, error, and movies state */}
       {loading ? (
-        <p>Loading...</p>
+        <SkeletonGrid count={10} />
       ) : error ? (
         <p className="text-red-500">Error: {error}</p>
       ) : movies.length > 0 ? (

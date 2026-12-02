@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import MovieCard from "../components/movies/MovieCard";
 import TVCard from "../components/tv/TVCard";
 import Pagination from "../components/common/Pagination";
+import SkeletonGrid from "../components/common/SkeletonGrid";
 import { searchMulti } from "../services/tmdb";
 
 export default function Search() {
@@ -32,27 +33,29 @@ export default function Search() {
   }
 
   useEffect(() => {
-    // If there is no submitted query, do not fetch search results
+    // Workflow step 2: Stop here until the user submits a search query.
     if (!submittedQuery) return;
 
-    const controller = new AbortController(); // Create an AbortController to allow cancellation of the fetch request.
+    // Workflow step 3: Create a controller so outdated requests can be cancelled.
+    const controller = new AbortController();
     async function fetchSearchResults() {
       try {
-        // Reset error and loading state before fetching new search results
-        setError("");
+        // Workflow step 4: Reset the previous error and show the loading state.
         setLoading(true);
+        setError("");
         const data = await searchMulti(submittedQuery, page, {
           signal: controller.signal,
         });
+        // Workflow step 5: Store the returned results and update pagination.
         setSearchResults(data.results);
         setTotalPages(Math.min(data.total_pages, 500));
       } catch (error) {
-        // If the error is not an AbortError, set the error state to display the error message
+        // Workflow step 6: Ignore cancellation errors, but surface fetch errors.
         if (error.name !== "AbortError") {
           setError(error.message);
         }
       } finally {
-        // Ensure that loading state is only updated if the fetch request was not aborted
+        // Workflow step 7: End loading only if this request is still active.
         if (!controller.signal.aborted) {
           setLoading(false);
         }
@@ -61,11 +64,10 @@ export default function Search() {
     fetchSearchResults();
 
     return () => {
-      controller.abort(); // Cancel the fetch request if the component unmounts or the query changes
+      // Workflow step 8: Cancel the request on unmount or query/page changes.
+      controller.abort();
     };
   }, [submittedQuery, page]);
-
-  console.log(searchResults);
 
   return (
     <main className="min-h-screen bg-slate-800 mx-auto px-32 py-8">
@@ -82,7 +84,7 @@ export default function Search() {
         />
       </form>
       {loading ? (
-        <p className="text-white">Loading...</p>
+        <SkeletonGrid count={10} />
       ) : error ? (
         <p className="text-red-500">Error: {error}</p>
       ) : searchResults.length > 0 ? (
@@ -90,9 +92,9 @@ export default function Search() {
           <div className="movies-grid grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
             {searchResults.map((result) =>
               result.media_type === "movie" ? (
-                <MovieCard key={result.id} movie={result} />
+                <MovieCard key={`${result.media_type}-${result.id}`} movie={result} />
               ) : result.media_type === "tv" ? (
-                <TVCard key={result.id} tvShow={result} />
+                <TVCard key={`${result.media_type}-${result.id}`} tvShow={result} />
               ) : null,
             )}
           </div>

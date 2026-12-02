@@ -5,6 +5,8 @@
 
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import "./index.css";
+import Navbar from "./components/common/Navbar";
+import Footer from "./components/common/Footer";
 
 // Pages
 import Home from "./pages/Home";
@@ -16,6 +18,7 @@ import Watchlist from "./pages/Watchlist";
 function App() {
     return (
         <BrowserRouter>
+            <Navbar />
             <Routes>
 
                 {/* Application routes */}
@@ -27,6 +30,7 @@ function App() {
                 <Route path="/movie/:id" element={<MoviePage />} />
                 <Route path="/tv/:id" element={<TVPage />} />
             </Routes>
+            <Footer />
         </BrowserRouter>
     );
 }

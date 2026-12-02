@@ -15,7 +15,7 @@ function handleClearWatchlist() {
 }
 
   return (
-    <main className="min-h-screen bg-slate-800 px-4 py-8 sm:px-8 lg:px-16 xl:px-32">
+    <main className="page-main">
       <h1 className="mb-6 text-3xl font-bold text-white">My Watchlist</h1>
 
       {watchlist.length === 0 ? (

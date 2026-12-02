@@ -70,7 +70,7 @@ export default function Search() {
   }, [submittedQuery, page]);
 
   return (
-    <main className="min-h-screen bg-slate-800 mx-auto px-32 py-8">
+    <main className="page-main">
       <h1 className="text-white text-3xl font-bold mb-6">
         Search movies and TV shows
       </h1>

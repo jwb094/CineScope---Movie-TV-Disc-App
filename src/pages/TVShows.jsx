@@ -68,7 +68,7 @@ export default function TVShows() {
   console.log("TV Shows:", tvShows);   
 
   return (
-    <main className="min-h-screen  bg-slate-800 mx-auto px-32 py-8">
+    <main className="page-main">
       <h1 className="text-3xl text-white font-bold mb-4">Popular TV Shows</h1>
           <select
         aria-label="Filter by genre"

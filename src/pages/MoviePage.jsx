@@ -51,7 +51,7 @@ function MoviePage() {
 
   return (
     <main
-      className="min-h-screen bg-slate-800 bg-top bg-no-repeat px-4 py-8 sm:px-8 lg:px-32"
+      className="page-main"
       style={{
         backgroundImage: movieDetails?.backdrop_path
           ? `linear-gradient(rgba(15, 23, 42, 0.35), rgba(15, 23, 42, 0.85)), url("https://image.tmdb.org/t/p/original${movieDetails.backdrop_path}")`

@@ -67,7 +67,7 @@ function Home() {
     fetchGenres();
   }, []);
   return (
-    <main className="min-h-screen  bg-slate-800 mx-auto px-32 py-8">
+    <main className="page-main">
       <h1 className="text-white text-3xl font-bold mb-6">Popular Movies</h1>
       <select
         aria-label="Filter by genre"

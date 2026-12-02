@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { useWatchlist } from "../../hooks/useWatchlist";
 export default function MovieCard({ movie }) {
   const { watchlist, addToWatchlist, removeFromWatchlist } = useWatchlist();
@@ -27,25 +28,31 @@ export default function MovieCard({ movie }) {
      rounded-lg overflow-hidden shadow-md bg-slate-700 h-full text-white 
      hover:bg-slate-500 hover:text-black hover:scale-95 transition-all duration-300 ease-in-out"
     >
-      <img
-        className="object-cover w-full"
-        src={
-          movie.poster_path
-            ? `https://image.tmdb.org/t/p/w200${movie.poster_path}`
-            : "/no-poster.svg"
-        }
-        alt={movie.title}
-        loading="lazy"
-      />
-      <div className="movie-details flex flex-col gap-2 px-2 py-4">
-        <h2 className="text-lg font-bold pt-2">{movie.title}</h2>
-        <p className="  font-semibold">
-          Rating:{" "}
-          <span className="text-yellow-400">
-            {movie.vote_average != null ? movie.vote_average.toFixed(1) : "N/A"}
-          </span>
-        </p>
-        <p>Release Date: {formatReleaseDate(movie.release_date)}</p>
+      <Link to={`/movie/${movie.id}`}>
+        <img
+          className="object-cover w-full"
+          src={
+            movie.poster_path
+              ? `https://image.tmdb.org/t/p/w200${movie.poster_path}`
+              : "/no-poster.svg"
+          }
+          alt={movie.title}
+          loading="lazy"
+        />
+        <div className="movie-details flex flex-col gap-2 px-2 py-4">
+          <h2 className="text-lg font-bold pt-2">{movie.title}</h2>
+          <p className="  font-semibold">
+            Rating:{" "}
+            <span className="text-yellow-400">
+              {movie.vote_average != null
+                ? movie.vote_average.toFixed(1)
+                : "N/A"}
+            </span>
+          </p>
+          <p>Release Date: {formatReleaseDate(movie.release_date)}</p>
+        </div>
+      </Link>
+      <div className="px-2 pb-4">
         <button
           type="button"
           aria-label={

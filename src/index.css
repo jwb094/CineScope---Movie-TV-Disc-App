@@ -1,5 +1,11 @@
 @import "tailwindcss";
 
+@layer components {
+    .page-main {
+        @apply min-h-screen bg-slate-800 mx-auto px-6 py-8 md:px-32;
+    }
+}
+
 .hide-scrollbar {
     scrollbar-width: none;
     -ms-overflow-style: none;

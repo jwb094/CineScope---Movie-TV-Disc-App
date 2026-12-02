@@ -72,7 +72,7 @@ export default function Navbar() {
             Search
           </NavLink>
 
-          <NavLink to="/tv" className={navLinkClass} onClick={handleLinkClick}>
+          <NavLink to="/tv-shows" className={navLinkClass} onClick={handleLinkClick}>
             TV Shows
           </NavLink>
 

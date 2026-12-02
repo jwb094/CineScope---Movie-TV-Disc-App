@@ -36,7 +36,7 @@ export default function Navbar() {
             Search
           </NavLink>
 
-          <NavLink to="/tv" className={navLinkClass}>
+          <NavLink to="/tv-shows" className={navLinkClass}>
             TV Shows
           </NavLink>
 

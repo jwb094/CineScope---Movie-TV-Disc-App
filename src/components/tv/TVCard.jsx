@@ -19,7 +19,11 @@ export default function TVCard({ tvShow }) {
     <section className="tv-card   rounded-lg overflow-hidden shadow-md bg-slate-700 h-full text-white hover:bg-slate-500 hover:text-black hover:scale-95 transition-all duration-300 ease-in-out">
       <img
         className="object-cover w-full"
-        src={`https://image.tmdb.org/t/p/w200${tvShow.poster_path}`}
+        src={
+          tvShow.poster_path
+            ? `https://image.tmdb.org/t/p/w200${tvShow.poster_path}`
+            : "/no-poster.svg"
+        }
         alt={tvShow.name}
         loading="lazy"
       />

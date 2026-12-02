@@ -29,7 +29,11 @@ export default function MovieCard({ movie }) {
     >
       <img
         className="object-cover w-full"
-        src={`https://image.tmdb.org/t/p/w200${movie.poster_path}`}
+        src={
+          movie.poster_path
+            ? `https://image.tmdb.org/t/p/w200${movie.poster_path}`
+            : "/no-poster.svg"
+        }
         alt={movie.title}
         loading="lazy"
       />

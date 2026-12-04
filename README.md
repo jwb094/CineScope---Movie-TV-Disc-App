@@ -67,7 +67,7 @@ Before installing the application, ensure you have:
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_REPOSITORY_URL
+git clone https://github.com/jwb094/CineScope---Movie-TV-Disc-App
 ```
 
 Navigate into the project directory:
@@ -75,8 +75,6 @@ Navigate into the project directory:
 ```bash
 cd cinescope
 ```
-
-Replace `YOUR_REPOSITORY_URL` with your actual repository URL.
 
 ### 2. Install dependencies
 

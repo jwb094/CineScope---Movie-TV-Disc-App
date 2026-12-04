@@ -1,258 +1,309 @@
 # CineScope – Movie & TV Discovery Application
 
-CineScope is a responsive movie and TV show discovery application built with React. It allows users to explore popular movies and television shows, search for titles, view detailed information and manage a personal watchlist.
+CineScope is a responsive movie and TV discovery application built with React and powered by [The Movie Database (TMDB) API](https://www.themoviedb.org/documentation/api).
 
-The application uses **The Movie Database (TMDB) API** to retrieve movie and television data.
+The application allows users to discover popular movies and television shows, search across both media types, explore detailed information, and maintain a personal watchlist.
 
 ## Features
 
-### Movie discovery
-- Browse popular movies.
+### Movie Discovery
+- Browse popular movies using data from TMDB.
 - Filter movies by genre.
 - Filter movies by minimum rating.
-- View movie details, including genres, overview, production companies and cast.
-- Browse user reviews.
+- View movie details, including overview, genres, production companies, cast and reviews.
 
-### TV show discovery
-- Browse popular TV shows.
+### TV Show Discovery
+- Browse popular television shows.
 - Filter TV shows by genre.
 - Filter TV shows by minimum rating.
-- View TV show details, including genres, creators, status, production companies, seasons and cast.
-- Browse user reviews.
+- View TV show details, including overview, genres, creators, status, production companies, seasons, cast and reviews.
 
 ### Search
-- Search for movies and TV shows using a single search interface.
+- Search for movies and television shows using a unified search.
 - Display results for both media types.
 - Navigate through paginated search results.
-- Display loading skeletons while requests are being processed.
-- Handle empty search results and API errors.
 
 ### Watchlist
-- Add movies and TV shows to a personal watchlist.
-- Remove individual titles from the watchlist.
-- Persist watchlist data using browser local storage.
+- Add and remove movies and TV shows from a personal watchlist.
+- Persist watchlist data using browser localStorage.
 - Clear the entire watchlist with a confirmation prompt.
 
-### Responsive design
-- Mobile-first responsive layouts.
-- Mobile navigation menu.
-- Responsive movie and TV show grids.
-- Adaptable page layouts for mobile, tablet and desktop.
-- Responsive loading skeletons and review navigation.
+### User Interface
+- Responsive layouts for different screen sizes.
+- Navigation with mobile menu support.
+- Reusable movie and TV show cards.
+- Skeleton loading components.
+- Review carousel.
+- Responsive pagination.
 
-## Technology stack
+## Technology Stack
 
 | Technology | Purpose |
 |---|---|
-| React | Frontend user interface |
+| React 19 | Component-based user interface |
 | JavaScript (ES6+) | Application logic |
-| Vite | Development server and build tooling |
-| Tailwind CSS v4 | Responsive styling |
-| React Router | Client-side navigation |
-| React Context / useReducer | Shared application state |
-| React Hooks | Component state and lifecycle management |
+| Vite 8 | Development server and build tooling |
+| Tailwind CSS 4 | Styling and responsive layouts |
+| React Router 7 | Application routing |
+| React Context API | Shared watchlist state |
+| React useReducer | Watchlist state management |
+| React Hooks | State and reusable application logic |
+| Lucide React | Icons |
+| Oxlint | Code linting |
 | TMDB API | Movie and TV show data |
-| Local Storage | Watchlist persistence |
+| localStorage | Persistent browser-side watchlist storage |
 
-## Getting started
+## Project Structure
+
+```text
+src/
+├── App.jsx
+├── main.jsx
+├── index.css
+├── assets/
+├── components/
+│   ├── README.md
+│   ├── cast/
+│   ├── common/
+│   │   ├── Footer.jsx
+│   │   ├── Navbar.jsx
+│   │   ├── Pagination.jsx
+│   │   ├── ReviewCarousel.jsx
+│   │   ├── SkeletonCard.jsx
+│   │   ├── SkeletonGrid.jsx
+│   │   └── WatchlistButton.jsx
+│   ├── movies/
+│   │   ├── MovieCard.jsx
+│   │   └── MovieDetails.jsx
+│   ├── tv/
+│   │   ├── TVCard.jsx
+│   │   └── TVDetails.jsx
+│   └── watchlist/
+├── context/
+│   ├── README.md
+│   └── WatchlistContext.jsx
+├── hooks/
+│   ├── README.md
+│   └── useWatchlist.js
+├── pages/
+│   ├── About.jsx
+│   ├── Home.jsx
+│   ├── MoviePage.jsx
+│   ├── Search.jsx
+│   ├── TVPage.jsx
+│   ├── TVShows.jsx
+│   └── Watchlist.jsx
+├── reducers/
+│   ├── README.md
+│   └── watchlistReducer.js
+├── services/
+│   └── tmdb.js
+├── styles/
+│   └── global.css
+└── utils/
+    ├── README.md
+    └── date.js
+```
+
+### Directory Responsibilities
+
+- `components/` – Reusable UI components organised by feature.
+- `components/common/` – Shared components, including navigation, pagination, loading placeholders and reviews.
+- `components/movies/` – Movie-specific cards and detail components.
+- `components/tv/` – TV-specific cards and detail components.
+- `components/cast/` – Components related to cast information.
+- `components/watchlist/` – Watchlist-specific components.
+- `context/` – React Context for shared watchlist state.
+- `hooks/` – Custom React hooks.
+- `pages/` – Application pages and route-level views.
+- `reducers/` – Reducer logic for managing watchlist state.
+- `services/` – TMDB API configuration and request functions.
+- `styles/` – Global application styles.
+- `utils/` – Shared utility functions.
+- `assets/` – Static application assets.
+
+`App.jsx` provides the main application structure and routing, while `main.jsx` is the React entry point.
+
+## Getting Started
 
 ### Prerequisites
 
-Before installing the application, ensure you have:
+Before running the application, ensure you have installed:
 
-- Node.js installed.
-- npm installed.
-- A TMDB account and API key.
+- [Node.js](https://nodejs.org/) v22.12.0 or later (Node.js v22.16.0 used during development).
+- npm v11.12.0 (included with Node.js).
+- A TMDB account and API Read Access Token.
 
-### 1. Clone the repository
+### Installation
+
+1. Clone the repository:
 
 ```bash
 git clone https://github.com/jwb094/CineScope---Movie-TV-Disc-App
 ```
 
-Navigate into the project directory:
+2. Navigate into the project directory:
 
 ```bash
-cd cinescope
+cd cinescope-movie-tv-discovery-application
 ```
 
-### 2. Install dependencies
+3. Install dependencies:
 
 ```bash
 npm install
 ```
 
-### 3. Configure the TMDB API key
+### Environment Configuration
 
-CineScope uses the TMDB API to retrieve movie and television information.
+Create a `.env` file in the project root.
 
-Create a `.env` file in the project root:
+Copy the contents of `.env.example` into your new `.env` file:
 
 ```env
-VITE_TMDB_API_KEY=your_tmdb_api_key
+VITE_TMDB_ACCESS_TOKEN=your_tmdb_access_token
 ```
 
-Replace `your_tmdb_api_key` with your own TMDB API key.
+Replace `your_tmdb_access_token` with your own TMDB API Read Access Token.
 
-**Important:** Confirm that `VITE_TMDB_API_KEY` matches the environment variable name used in `src/services/tmdb.js`. If your service uses a different name, update the example accordingly.
+The application uses this environment variable to authenticate requests to the TMDB API.
 
-Do not commit your actual `.env` file to Git.
+**Important:** Vite exposes environment variables prefixed with `VITE_` to client-side code. Consequently, this token is accessible in the browser and should not be considered a confidential server-side secret. A backend API proxy would be a suitable future improvement if the token needs to be kept private.
 
-### 4. Start the development server
+### Running the Application
+
+Start the development server:
 
 ```bash
 npm run dev
 ```
 
-Vite will provide a local development URL, usually:
+Vite will provide a local development URL in the terminal, usually:
 
 ```text
 http://localhost:5173
 ```
 
-Open the URL in your browser to use CineScope.
+Open the displayed URL in your browser.
 
-## Available scripts
+## Available Scripts
 
-The following are the standard Vite scripts. Check your `package.json` to confirm the exact scripts configured in your project.
+The following scripts are configured in `package.json`:
 
 | Command | Description |
 |---|---|
-| `npm run dev` | Starts the development server |
-| `npm run build` | Creates a production build |
-| `npm run preview` | Previews the production build locally |
+| `npm run dev` | Starts the Vite development server. |
+| `npm run build` | Creates an optimised production build. |
+| `npm run lint` | Runs Oxlint to check the codebase. |
+| `npm run preview` | Locally previews the production build. |
 
-To generate a production build:
+To check the production build:
 
 ```bash
 npm run build
 ```
 
-## Project structure
+To run the linter:
 
-The following is an overview of the main application directories:
-
-```text
-cinescope/
-│
-├── public/
-│
-├── src/
-│   │
-│   ├── assets/
-│   │
-│   ├── components/
-│   │   ├── common/
-│   │   ├── movies/
-│   │   └── tv/
-│   │
-│   ├── context/
-│   │
-│   ├── hooks/
-│   │
-│   ├── pages/
-│   │
-│   ├── services/
-│   │   └── tmdb.js
-│   │
-│   ├── App.jsx
-│   ├── main.jsx
-│   └── index.css
-│
-├── .env
-├── .gitignore
-├── index.html
-├── package.json
-└── README.md
+```bash
+npm run lint
 ```
 
-*This is a representative structure. Update it if your actual directory names or files differ.*
+To preview the production build:
 
-### Main directory responsibilities
+```bash
+npm run preview
+```
 
-| Directory | Responsibility |
-|---|---|
-| `components/common` | Shared components such as Navbar, Footer, Pagination, SkeletonGrid and ReviewCarousel |
-| `components/movies` | Movie-related components, including MovieCard and MovieDetails |
-| `components/tv` | TV-related components, including TVCard and TVDetails |
-| `context` | Shared application state and context providers |
-| `hooks` | Reusable custom React hooks, including watchlist functionality |
-| `pages` | Main application pages such as Home, Search, TVShows and Watchlist |
-| `services` | TMDB API requests and data retrieval |
+## TMDB API Integration
 
-## API integration
+CineScope uses the TMDB API to retrieve movie and television data.
 
-CineScope integrates with The Movie Database (TMDB) API to retrieve movie and television information.
+API configuration and request handling are centralised in:
 
-API requests are organised in the TMDB service module, keeping external data retrieval separate from the page components.
+```text
+src/services/tmdb.js
+```
 
-The application uses API responses to display:
+The service uses the TMDB API v3 base URL:
 
-- Popular movies and TV shows.
-- Movie and TV show search results.
-- Genre information.
-- Detailed movie and TV show information.
-- Production companies.
-- Cast and crew information.
-- User reviews.
+```text
+https://api.themoviedb.org/3
+```
 
-## State management
+Requests are authenticated using a Bearer token supplied through the `VITE_TMDB_ACCESS_TOKEN` environment variable.
 
-React state management is used to handle application data and user interactions.
+The shared request helper handles API requests, checks HTTP responses and supports request cancellation through `AbortController`.
 
-- `useState` manages component-level state, including filters, search queries, pagination and loading states.
-- `useEffect` handles API requests and synchronises component behaviour with state changes.
-- React Context and `useReducer` manage shared application state.
-- Custom hooks provide reusable functionality, including watchlist management.
+The service provides functions for:
 
-The watchlist uses browser local storage to persist saved titles between page refreshes.
+- Retrieving popular movies and TV shows.
+- Retrieving movie and TV genres.
+- Filtering movies and TV shows.
+- Retrieving movie and TV details.
+- Retrieving cast information.
+- Retrieving reviews.
+- Searching across movies and TV shows.
 
-## Testing and responsive verification
+For more information, visit the [TMDB API documentation](https://developer.themoviedb.org/docs).
 
-The application has undergone manual responsive testing using Chrome DevTools.
+## State Management
 
-| Viewport | Resolution | Status |
+The watchlist uses React Context and the `useReducer` hook to manage shared application state.
+
+The implementation is organised across:
+
+- `context/WatchlistContext.jsx` – Provides shared watchlist state.
+- `reducers/watchlistReducer.js` – Handles watchlist state updates.
+- `hooks/useWatchlist.js` – Provides a reusable hook for accessing watchlist functionality.
+
+Watchlist data is persisted in browser localStorage, allowing users to retain their selections between visits using the same browser.
+
+## Testing and Validation
+
+The application has undergone manual functional checks and responsive layout reviews during development.
+
+### Responsive Testing
+
+The following viewport sizes were used for responsive reviews:
+
+| Device category | Viewport | Status |
 |---|---|---|
-| Mobile | 375 × 812 | Passed |
+| Mobile | 375 × 812 | Core pages tested |
 | Tablet | 768 × 1024 | Pending |
 | Desktop | 1440 × 900 | Pending |
 
-Mobile testing covers:
+Mobile testing was completed successfully for the Home, Search, TV Shows, Movie Details and TV Details pages.
 
-- Navigation and page layout.
-- Search form and results.
-- Movie and TV show grids.
-- Loading skeletons.
-- Movie and TV details.
-- Cast, seasons and reviews.
-- Watchlist layout.
-- Horizontal overflow.
+The Watchlist page still requires a final mobile viewport check.
 
-Tablet and desktop testing should be completed before final release.
+### Code Quality and Build
 
-## Environment variables
+The project includes Oxlint for static code analysis and Vite for production builds.
 
-The application requires a TMDB API key to retrieve external movie and television data.
+Run the following commands to check the project:
 
-| Variable | Description |
-|---|---|
-| `VITE_TMDB_API_KEY` | TMDB API key (confirm against the service implementation) |
+```bash
+npm run lint
+npm run build
+```
 
-Environment files containing API credentials should remain excluded from version control.
+There is currently no dedicated automated test script configured in `package.json`.
+
+## Future Improvements
+
+Potential areas for further development include:
+
+- Introduce a backend API proxy to protect the TMDB access token.
+- Add automated component and integration tests.
+- Complete tablet and desktop responsive testing.
+- Improve error handling and API failure feedback.
+- Explore additional discovery and filtering functionality.
 
 ## Acknowledgements
 
-Movie and television information is provided by [The Movie Database (TMDB)](https://www.themoviedb.org/).
+Movie and television data is provided by [The Movie Database (TMDB)](https://www.themoviedb.org/).
 
 This product uses the TMDB API but is not endorsed or certified by TMDB.
 
-## Future improvements
-
-Potential future enhancements include:
-
-- Automated component and integration tests.
-- Improved accessibility and keyboard navigation.
-- Additional movie and TV show filtering options.
-- Enhanced watchlist organisation.
-- Further performance optimisation.
-- Completion of tablet and desktop responsive testing.
+TMDB attribution and logo usage should follow the [TMDB branding guidelines](https://www.themoviedb.org/about/logos-attribution).

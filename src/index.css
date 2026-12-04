@@ -1,9 +1,9 @@
 @import "tailwindcss";
 
 @layer components {
-    .page-main {
-        @apply min-h-screen bg-slate-800 mx-auto px-6 py-8 md:px-32;
-    }
+  .page-main {
+    @apply min-h-screen bg-slate-800 mx-auto px-4 py-6 sm:px-6 lg:px-10 xl:px-16;
+  }
 }
 
 .hide-scrollbar {

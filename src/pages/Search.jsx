@@ -75,37 +75,63 @@ export default function Search() {
 
   return (
     <main className="page-main">
-      <h1 className="text-white text-3xl font-bold mb-6">
+      <h1 className="mb-6 text-2xl font-bold text-white sm:text-3xl lg:text-4xl">
         Search movies and TV shows
       </h1>
-      <form onSubmit={handleSearchSubmit} className="mb-4">
+      <form
+        onSubmit={handleSearchSubmit}
+        className="mb-6 flex flex-col gap-3 sm:flex-row"
+      >
+        <label htmlFor="media-search" className="sr-only">
+          Search movies and TV shows
+        </label>
+
         <input
-          type="text"
+          id="media-search"
+          type="search"
           value={searchQuery}
           onChange={handleSearchInputChange}
           placeholder="Search for movies and TV shows..."
-          className="px-4 py-2 rounded-lg w-full bg-amber-50 text-black focus:outline-none focus:ring-2 focus:ring-blue-500"
+          className="w-full rounded-lg bg-amber-50 px-4 py-3 text-black focus:outline-none focus:ring-2 focus:ring-blue-500"
         />
+
+        <button
+          type="submit"
+          disabled={!searchQuery.trim()}
+          className="w-full rounded-lg bg-blue-600 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto sm:text-base"
+        >
+          Search
+        </button>
       </form>
       {loading ? (
         <SkeletonGrid count={10} />
       ) : error ? (
-        <p className="text-red-500">Error: {error}</p>
+        <p className="py-8 text-center text-sm text-red-400 sm:text-base">
+          Error: {error}
+        </p>
       ) : searchResults.length > 0 ? (
         <>
           <div className="movies-grid grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
             {searchResults.map((result) =>
               result.media_type === "movie" ? (
-                <MovieCard key={`${result.media_type}-${result.id}`} movie={result} />
+                <MovieCard
+                  key={`${result.media_type}-${result.id}`}
+                  movie={result}
+                />
               ) : result.media_type === "tv" ? (
-                <TVCard key={`${result.media_type}-${result.id}`} tvShow={result} />
+                <TVCard
+                  key={`${result.media_type}-${result.id}`}
+                  tvShow={result}
+                />
               ) : null,
             )}
           </div>
           <Pagination setPage={setPage} pageNo={page} totalPages={totalPages} />
         </>
       ) : submittedQuery ? (
-        <p className="text-white">No movies or TV shows found.</p>
+        <p className="py-10 text-center text-sm text-slate-200 sm:py-16 sm:text-base">
+          No movies or TV shows found.
+        </p>
       ) : null}
     </main>
   );

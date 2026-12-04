@@ -1,42 +1,26 @@
-import { useEffect, useState } from "react";
+import ReviewCarousel from "../common/ReviewCarousel";
 
 function MovieDetails({ movieDetails, movieCredits, movieReviews }) {
-  const [shuffledReviews, setShuffledReviews] = useState([]);
-  const [currentReview, setCurrentReview] = useState(0);
-
-  useEffect(() => {
-    const reviews = [...(movieReviews?.results ?? [])];
-
-    for (let index = reviews.length - 1; index > 0; index--) {
-      const randomIndex = Math.floor(Math.random() * (index + 1));
-      [reviews[index], reviews[randomIndex]] = [
-        reviews[randomIndex],
-        reviews[index],
-      ];
-    }
-
-    setShuffledReviews(reviews.slice(0, 5));
-    setCurrentReview(0);
-  }, [movieReviews?.results]);
-
   const directors =
     movieCredits?.crew?.filter((member) => member.job === "Director") ?? [];
 
   return (
     <>
-      <h1 className="text-3xl font-bold text-white">
+      <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white">
         {movieDetails?.title ?? "Movie Details"}
       </h1>
       {movieDetails?.tagline && (
-        <p className="mt-2 italic text-slate-200">{movieDetails.tagline}</p>
+        <p className="mt-2 text-sm italic text-slate-200 sm:text-base">
+          {movieDetails.tagline}
+        </p>
       )}
       {movieDetails?.genres?.length > 0 && (
-        <p className="mt-2 text-slate-300">
+        <p className="mt-2 text-sm text-slate-300 sm:text-base">
           Genres: {movieDetails.genres.map((genre) => genre.name).join(", ")}
         </p>
       )}
       {movieDetails?.created_by?.length > 0 && (
-        <p>
+        <p className="mt-2 text-sm text-slate-300 sm:text-base">
           <span className="text-white">
             Created by:{" "}
             {movieDetails.created_by.map((creator) => creator.name).join(", ")}
@@ -44,14 +28,18 @@ function MovieDetails({ movieDetails, movieCredits, movieReviews }) {
         </p>
       )}
       {movieDetails?.overview && (
-        <p className="mt-4 text-white">{movieDetails.overview}</p>
+        <p className="mt-4 max-w-4xl text-sm leading-relaxed text-white sm:text-base">
+          {movieDetails.overview}
+        </p>
       )}
       {movieDetails?.production_companies?.length > 0 && (
         <section className="mt-6">
-          <h2 className="mb-3 text-2xl font-semibold text-white">Production</h2>
+          <h2 className="mb-3 text-xl font-semibold text-white sm:text-2xl">
+            Production
+          </h2>
           <ul className="flex flex-row flex-wrap gap-4">
             {movieDetails.production_companies.map((company) => (
-              <li key={company.id} className="text-white">
+              <li key={company.id} className="break-words text-white">
                 {company.name}
                 {company.origin_country && (
                   <span className="ml-2 text-slate-300">
@@ -66,10 +54,15 @@ function MovieDetails({ movieDetails, movieCredits, movieReviews }) {
 
       {movieCredits?.cast?.length > 0 && (
         <section className="mt-6">
-          <h2 className="mb-3 text-2xl font-semibold text-white">Cast</h2>
-          <ul className="flex flex-col gap-4">
+          <h2 className="mb-3 text-xl font-semibold text-white sm:text-2xl">
+            Cast
+          </h2>
+          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {movieCredits.cast.slice(0, 10).map((member, index) => (
-              <li key={`${member.id}-${index}`} className="text-white">
+              <li
+                key={`${member.id}-${index}`}
+                className="break-words text-white"
+              >
                 <span className="font-semibold">{member.name}</span>
                 {member.character && (
                   <span className="ml-2 text-slate-300">
@@ -81,67 +74,7 @@ function MovieDetails({ movieDetails, movieCredits, movieReviews }) {
           </ul>
         </section>
       )}
-      {shuffledReviews.length > 0 && (
-        <section
-          className="mt-6"
-        >
-          <h2 className="mb-3 text-2xl font-semibold text-white">Reviews</h2>
-          <div className="overflow-hidden"
-             aria-label="Movie reviews"
-          aria-roledescription="carousel">
-            <ul className="relative grid">
-              {shuffledReviews.map((review, index) => (
-                <li
-                  key={review.id}
-                  aria-hidden={index !== currentReview}
-                  className={`col-start-1 row-start-1 w-full rounded-lg bg-slate-900/70 p-4 text-white transition-transform duration-500 ease-in-out ${
-                    index === currentReview
-                      ? "relative"
-                      : "absolute inset-x-0 top-0"
-                  }`}
-                  style={{
-                    transform: `translateX(${(index - currentReview) * 100}%)`,
-                  }}
-                >
-                  <h3 className="font-semibold">{review.author}</h3>
-                  <p className="hide-scrollbar mt-2 max-h-64 overflow-y-scroll whitespace-pre-line text-slate-200">
-                    {review.content}
-                  </p>
-                </li>
-              ))}
-            </ul>
-          </div>
-          {shuffledReviews.length > 1 && (
-            <div className="mt-4 flex items-center justify-between">
-              <button
-                type="button"
-                className="rounded bg-white px-3 py-2 text-slate-900 disabled:cursor-not-allowed disabled:opacity-50"
-                disabled={currentReview === 0}
-                onClick={() =>
-                  setCurrentReview((index) => Math.max(index - 1, 0))
-                }
-              >
-                Previous
-              </button>
-              <span className="text-white">
-                Review {currentReview + 1} of {shuffledReviews.length}
-              </span>
-              <button
-                type="button"
-                className="rounded bg-white px-3 py-2 text-slate-900 disabled:cursor-not-allowed disabled:opacity-50"
-                disabled={currentReview === shuffledReviews.length - 1}
-                onClick={() =>
-                  setCurrentReview((index) =>
-                    Math.min(index + 1, shuffledReviews.length - 1),
-                  )
-                }
-              >
-                Next
-              </button>
-            </div>
-          )}
-        </section>
-      )}
+      <ReviewCarousel reviews={movieReviews?.results} mediaLabel="Movie" />
     </>
   );
 }

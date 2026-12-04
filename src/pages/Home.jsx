@@ -68,48 +68,52 @@ function Home() {
   }, []);
   return (
     <main className="page-main">
-      <h1 className="text-white text-3xl font-bold mb-6">Popular Movies</h1>
-      <select
-        aria-label="Filter by genre"
-        className=" my-6 rounded-2xl p-2 bg-slate-600 text-white border border-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
-        name=""
-        id=""
-        value={selectedGenre}
-        onChange={(e) => {
-          setSelectedGenre(e.target.value);
-          setPage(1);
-        }}
-      >
-        {/* map through the movieGenres array and create an option for each genre */}
-        <option value="">All Genres</option>
-        {movieGenres.map((genre) => (
-          <option key={genre.id} value={genre.id}>
-            {genre.name}
-          </option>
-        ))}
-      </select>
-      <select
-        aria-label="Filter by minimum rating"
-        className="my-6 ml-4 rounded-2xl border border-slate-500 bg-slate-600 p-2 text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
-        value={selectedRating}
-        onChange={(e) => {
-          setSelectedRating(e.target.value);
-          setPage(1);
-        }}
-      >
-        <option value="">All Ratings</option>
-        {[9, 8, 7, 6, 5].map((rating) => (
-          <option key={rating} value={rating}>
-            {rating}+
-          </option>
-        ))}
-      </select>
+      <h1 className="mb-6 text-2xl font-bold text-white sm:text-3xl lg:text-4xl">
+        Popular Movies
+      </h1>
+      <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+        <select
+          aria-label="Filter by genre"
+          className="w-full rounded-2xl border border-slate-500 bg-slate-600 p-2 text-white focus:outline-none focus:ring-2 focus:ring-blue-500 sm:w-auto"
+          value={selectedGenre}
+          onChange={(e) => {
+            setSelectedGenre(e.target.value);
+            setPage(1);
+          }}
+        >
+          <option value="">All Genres</option>
+          {movieGenres.map((genre) => (
+            <option key={genre.id} value={genre.id}>
+              {genre.name}
+            </option>
+          ))}
+        </select>
+
+        <select
+          aria-label="Filter by minimum rating"
+          className="w-full rounded-2xl border border-slate-500 bg-slate-600 p-2 text-white focus:outline-none focus:ring-2 focus:ring-blue-500 sm:w-auto"
+          value={selectedRating}
+          onChange={(e) => {
+            setSelectedRating(e.target.value);
+            setPage(1);
+          }}
+        >
+          <option value="">All Ratings</option>
+          {[9, 8, 7, 6, 5].map((rating) => (
+            <option key={rating} value={rating}>
+              {rating}+
+            </option>
+          ))}
+        </select>
+      </div>
 
       {/* Conditional rendering based on loading, error, and movies state */}
       {loading ? (
         <SkeletonGrid count={10} />
       ) : error ? (
-        <p className="text-red-500">Error: {error}</p>
+        <p className="py-8 text-center text-sm text-red-400 sm:text-base">
+          Error: {error}
+        </p>
       ) : movies.length > 0 ? (
         <>
           <div className="movies-grid grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
@@ -120,7 +124,9 @@ function Home() {
           <Pagination setPage={setPage} pageNo={page} totalPages={totalPages} />
         </>
       ) : (
-        <p className="text-white">No movies found.</p>
+        <p className="py-10 text-center text-sm text-slate-200 sm:py-16 sm:text-base">
+          No movies found.
+        </p>
       )}
     </main>
   );

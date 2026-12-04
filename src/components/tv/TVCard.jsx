@@ -1,26 +1,13 @@
 import { Link } from "react-router-dom";
-import { useWatchlist } from "../../hooks/useWatchlist";
+import WatchlistButton from "../common/WatchlistButton";
+import { formatReleaseDate } from "../../utils/date";
 
 export default function TVCard({ tvShow }) {
-  const { watchlist, addToWatchlist, removeFromWatchlist } = useWatchlist();
-  // Check if the TV show is already in the watchlist
-  const isInWatchlist = watchlist.some(
-    (item) => item.id === tvShow.id && item.media_type === "tv",
-  );
-  // Function to handle adding or removing a TV show from the watchlist
-  function handleWatchlistClick() {
-    if (isInWatchlist) {
-      removeFromWatchlist(tvShow.id, "tv");
-    } else {
-      addToWatchlist({ ...tvShow, media_type: "tv" });
-    }
-  }
-
   return (
-    <section className="tv-card   rounded-lg overflow-hidden shadow-md bg-slate-700 h-full text-white hover:bg-slate-500 hover:text-black hover:scale-95 transition-all duration-300 ease-in-out">
-      <Link to={`/tv/${tvShow.id}`}>
+<section className="tv-card flex flex-col rounded-lg overflow-hidden shadow-md bg-slate-700 h-full text-white hover:bg-slate-500 hover:text-black hover:scale-95 transition-all duration-300 ease-in-out">
+     <Link to={`/tv/${tvShow.id}`} className="flex flex-1 flex-col">
         <img
-          className="object-cover w-full"
+          className="aspect-2/3 w-full object-cover"
           src={
             tvShow.poster_path
               ? `https://image.tmdb.org/t/p/w200${tvShow.poster_path}`
@@ -29,8 +16,10 @@ export default function TVCard({ tvShow }) {
           alt={tvShow.name}
           loading="lazy"
         />
-        <div className="tv-details flex flex-col gap-2 px-2 py-4">
-          <h2 className="text-lg font-bold pt-2">{tvShow.name}</h2>
+        <div className="tv-details flex flex-1 flex-col gap-2 px-2 py-4">
+          <h2 className="line-clamp-2 pt-2 text-sm font-bold sm:text-base lg:text-lg">
+            {tvShow.name}
+          </h2>
           <p className="  font-semibold">
             Rating:{" "}
             <span className="text-yellow-400">
@@ -39,22 +28,15 @@ export default function TVCard({ tvShow }) {
                 : "N/A"}
             </span>
           </p>
-          <p>First Air Date: {tvShow.first_air_date || "N/A"}</p>
+          <p>First Air Date: {formatReleaseDate(tvShow.first_air_date)}</p>
         </div>
       </Link>
       <div className="px-2 pb-4">
-        <button
-          type="button"
-          aria-label={
-            isInWatchlist
-              ? `Remove ${tvShow.name} from watchlist`
-              : `Add ${tvShow.name} to watchlist`
-          }
-          onClick={handleWatchlistClick}
-          className="rounded bg-blue-600 px-3 py-2 text-white hover:bg-blue-700"
-        >
-          {isInWatchlist ? "Remove from Watchlist" : "Add to Watchlist"}
-        </button>
+        <WatchlistButton
+          item={tvShow}
+          mediaType="tv"
+          title={tvShow.name}
+        />
       </div>
     </section>
   );

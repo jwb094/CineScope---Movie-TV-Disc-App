@@ -16,23 +16,28 @@ import MoviePage from "./pages/MoviePage";
 import TVPage from "./pages/TVPage";
 import Watchlist from "./pages/Watchlist";
 function App() {
-    return (
-        <BrowserRouter>
-            <Navbar />
-            <Routes>
+  return (
+    <BrowserRouter>
+      <div className="flex min-h-screen flex-col">
+        <Navbar />
 
-                {/* Application routes */}
+        <main className="flex-1">
+          <Routes>
+            {/* Application routes */}
 
-                <Route path="/" element={<Home />} />
-                <Route path="/search" element={<Search />} />
-                <Route path="/tv-shows" element={<TVShows />} />
-                <Route path="/watchlist" element={<Watchlist />} />
-                <Route path="/movie/:id" element={<MoviePage />} />
-                <Route path="/tv/:id" element={<TVPage />} />
-            </Routes>
-            <Footer />
-        </BrowserRouter>
-    );
+            <Route path="/" element={<Home />} />
+            <Route path="/search" element={<Search />} />
+            <Route path="/tv-shows" element={<TVShows />} />
+            <Route path="/watchlist" element={<Watchlist />} />
+            <Route path="/movie/:id" element={<MoviePage />} />
+            <Route path="/tv/:id" element={<TVPage />} />
+          </Routes>
+        </main>
+
+        <Footer />
+      </div>
+    </BrowserRouter>
+  );
 }
 
 export default App;

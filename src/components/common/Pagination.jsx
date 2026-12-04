@@ -37,7 +37,7 @@ export default function Pagination({ setPage, pageNo = 1, totalPages = 1 }) {
       className="mt-6 flex flex-col items-center"
     >
       {/* Disable boundary controls when the current page is already at an end. */}
-      <div className="flex items-center gap-1 md:gap-2">
+      <div className="flex flex-wrap items-center justify-center gap-1 md:gap-2">
         <button
           type="button"
           className={className}
@@ -87,7 +87,7 @@ export default function Pagination({ setPage, pageNo = 1, totalPages = 1 }) {
         </button>
       </div>
       {/* Show the current page and total page count below the controls. */}
-      <p className="mt-2 px-3 py-2 text-white">{`Page ${currentPage} of ${totalPages}`}</p>
+      <p className="mt-2 px-3 py-2 text-center text-sm text-slate-200 sm:text-base">{`Page ${currentPage} of ${totalPages}`}</p>
     </nav>
   );
 }

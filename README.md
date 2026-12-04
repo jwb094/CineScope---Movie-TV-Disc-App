@@ -145,7 +145,7 @@ git clone https://github.com/jwb094/CineScope---Movie-TV-Disc-App
 2. Navigate into the project directory:
 
 ```bash
-cd cinescope-movie-tv-discovery-application
+cd CineScope-Movie-TV-Discovery-Application
 ```
 
 3. Install dependencies:
